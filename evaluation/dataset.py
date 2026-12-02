@@ -46,7 +46,8 @@ def normalize_question(row: dict[str, Any]) -> dict[str, Any]:
     item["relevant_page_numbers"] = _parse_list(item["relevant_page_numbers"])
     item["evidence_refs"] = _parse_list(item["evidence_refs"])
     item["evaluation_reference"] = str(item["evaluation_reference"] or "").strip()
-    item["synthetic"] = bool(item.get("synthetic", False))
+    synthetic = item.get("synthetic", False)
+    item["synthetic"] = synthetic.strip().lower() in {"true", "1", "yes"} if isinstance(synthetic, str) else bool(synthetic)
     if not item["question_id"] or not item["question"] or not item["document_id"]:
         raise ValueError("question_id, question, and document_id must be non-empty")
     if item["expected_route"] not in ROUTES:

@@ -249,6 +249,14 @@ for message in st.session_state.messages:
                     f"Route: {route.get('route')} · Model: {route.get('selected_model')} · "
                     f"Confidence: {route.get('confidence', 0):.0%}"
                 )
+            for source in message["sources"]:
+                if source.get("kind") != "image":
+                    continue
+                metadata = source.get("metadata", {})
+                path = metadata.get("image_path")
+                if path and os.path.isfile(path):
+                    st.caption(f"Retrieved image · {metadata.get('source', 'Unknown')} · page {metadata.get('page', '?')}")
+                    st.image(path, use_container_width=True)
             with st.expander("View retrieved sources"):
                 for source in message["sources"]:
                     metadata = source["metadata"]
@@ -299,6 +307,17 @@ if question:
             st.markdown(answer)
 
             route = diagnostics.get("route", {})
+            image_sources = [item for item in sources if item.get("kind") == "image"]
+            if image_sources:
+                st.markdown("**Retrieved page images**")
+                for item in image_sources:
+                    metadata = item.get("metadata", {})
+                    path = metadata.get("image_path")
+                    if path and os.path.isfile(path):
+                        st.caption(f"{metadata.get('source', 'Unknown')} · page {metadata.get('page', '?')}")
+                        st.image(path, use_container_width=True)
+                    elif path:
+                        st.caption(f"{metadata.get('source', 'Unknown')} · page {metadata.get('page', '?')}: image file is unavailable.")
             if route:
                 st.caption(
                     f"Route: {route.get('route')} · Model: {route.get('selected_model')} · "
@@ -312,8 +331,7 @@ if question:
                 with st.expander("Inference details"):
                     st.write(f"**Reason:** {route.get('reason')}")
                     st.write(
-                        f"Retrieved text chunks: {diagnostics.get('text_result_count', 0)} · "
-                        f"retrieved image pages: {diagnostics.get('image_result_count', 0)}"
+                        f"Retrieved page images: {diagnostics.get('image_result_count', 0)}"
                     )
                     st.write(
                         f"Latency: retrieval {diagnostics.get('retrieval_latency_seconds', 0):.2f}s · "
@@ -328,31 +346,11 @@ if question:
                     cost = diagnostics.get("estimated_cost_usd")
                     if cost is not None:
                         st.write(f"Estimated cost: ${cost:.6f} (configured estimate)")
-                    st.write("**Retrieved text chunks**")
-                    text_sources = [item for item in sources if item.get("kind") == "text"]
-                    if text_sources:
-                        for item in text_sources:
-                            st.write(item.get("document", ""))
-                    else:
-                        st.caption("No text chunks retrieved.")
-                    st.write("**Retrieved visual evidence**")
-                    image_sources = [item for item in sources if item.get("kind") == "image"]
-                    if image_sources:
-                        for item in image_sources:
-                            metadata = item.get("metadata", {})
-                            path = metadata.get("image_path")
-                            st.caption(f"{metadata.get('source', 'Unknown')} · page {metadata.get('page', '?')}")
-                            if path and os.path.isfile(path):
-                                st.image(path, use_container_width=True)
-                            elif path:
-                                st.caption("Retrieved page image is unavailable on disk.")
-                    else:
-                        st.caption("No image pages retrieved.")
+                    st.write("Images are shown directly below the answer when page images were retrieved.")
                     if debug_routing:
                         st.json({
                             "route": route,
                             "retrieval_latency_seconds": diagnostics.get("retrieval_latency_seconds"),
-                            "text_result_count": diagnostics.get("text_result_count"),
                             "image_result_count": diagnostics.get("image_result_count"),
                         })
 

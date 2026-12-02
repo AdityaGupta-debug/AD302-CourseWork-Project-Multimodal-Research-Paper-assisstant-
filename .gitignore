@@ -11,5 +11,9 @@ data/chroma_db/
 .env.*
 !.env.example
 .venv/
+evaluation/experiments.sqlite3
+evaluation/experiments.sqlite3-shm
+evaluation/experiments.sqlite3-wal
+evaluation/models/
 __pycache__/
 *.pyc

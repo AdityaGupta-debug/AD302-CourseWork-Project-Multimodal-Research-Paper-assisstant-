@@ -1,5 +1,6 @@
 """Retrieval, model routing, and grounded answer generation."""
 
+import os
 import time
 
 from config import (
@@ -19,13 +20,25 @@ def answer_question(question, history=""):
     start = time.perf_counter()
     results = retrieve(question, TOP_K_TEXT, TOP_K_IMAGE)
     retrieval_latency = time.perf_counter() - start
-    selected = results[:TOP_K_FINAL]
     text_results = [item for item in results if item.get("kind") == "text"]
     image_results = [item for item in results if item.get("kind") == "image"]
     decision = route_query(
         question, text_results, image_results,
         text_model=GROQ_TEXT_MODEL, vision_model=GROQ_VISION_MODEL,
     )
+
+    if decision.route == Route.VISION_REQUIRED:
+        # RRF can rank many text chunks above every image. Keep the shared
+        # text results, but guarantee the best retrieved page images reach Qwen.
+        selected = [item for item in results[:TOP_K_FINAL] if item.get("kind") != "image"]
+        available_images = [
+            item for item in image_results
+            if (item.get("metadata", {}).get("image_path")
+                and os.path.isfile(item["metadata"]["image_path"]))
+        ]
+        selected.extend(available_images[:MAX_IMAGES_PER_QUESTION])
+    else:
+        selected = results[:TOP_K_FINAL]
 
     context_parts, image_paths = [], []
     seen = set()
@@ -73,6 +86,6 @@ def answer_question(question, history=""):
         "completion_tokens": generation.completion_tokens,
         "estimated_cost_usd": generation.estimated_cost_usd,
         "text_result_count": len(text_results),
-        "image_result_count": len(image_results),
+        "image_result_count": sum(1 for item in selected if item.get("kind") == "image"),
     }
     return generation.answer, selected, diagnostics

@@ -1,6 +1,5 @@
 """Metrics computed only from real logged experiment rows."""
 
-from collections import Counter
 import math
 import random
 import statistics
@@ -56,6 +55,7 @@ def strategy_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "n": len(rows), "vision_calls": sum(r.get("actual_route") == "VISION_REQUIRED" for r in rows),
         "text_calls": sum(r.get("actual_route") == "TEXT_ONLY" for r in rows),
+        "text_handled_pct": 100 * sum(r.get("actual_route") == "TEXT_ONLY" for r in rows) / len(rows),
         "total_cost_usd": sum(costs) if costs else None,
         "average_cost_usd": statistics.mean(costs) if costs else None,
         "average_latency_seconds": statistics.mean(latencies) if latencies else None,
@@ -76,3 +76,21 @@ def paired_bootstrap_difference(a: list[float], b: list[float], seed: int = 13, 
         return None
     diffs = [x - y for x, y in zip(a, b)]
     return _bootstrap_mean_interval(diffs, seed, samples)
+
+
+def paired_cost_reduction_interval(baseline: list[float], routed: list[float], seed: int = 29, samples: int = 2000):
+    if len(baseline) != len(routed) or len(baseline) < 2 or sum(baseline) <= 0:
+        return None
+    rng = random.Random(seed)
+    pairs = list(zip(baseline, routed))
+    reductions = []
+    for _ in range(samples):
+        draw = rng.choices(pairs, k=len(pairs))
+        base_total = sum(pair[0] for pair in draw)
+        route_total = sum(pair[1] for pair in draw)
+        if base_total:
+            reductions.append(100 * (base_total - route_total) / base_total)
+    reductions.sort()
+    if not reductions:
+        return None
+    return reductions[int(samples * .025)], reductions[min(len(reductions) - 1, int(samples * .975))]

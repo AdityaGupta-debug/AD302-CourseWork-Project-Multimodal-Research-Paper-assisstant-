@@ -3,6 +3,7 @@
 import json
 import sqlite3
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -40,21 +41,34 @@ def connect(path: str | Path = DB_PATH):
     return db
 
 
+@contextmanager
+def database(path: str | Path = DB_PATH):
+    db = connect(path)
+    try:
+        yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+
+
 def create_experiment(name: str, dataset_hash: str, path: str | Path = DB_PATH) -> str:
     experiment_id = str(uuid.uuid4())
-    with connect(path) as db:
+    with database(path) as db:
         db.execute("INSERT INTO experiments(experiment_id,name,dataset_hash) VALUES(?,?,?)",
                    (experiment_id, name, dataset_hash))
     return experiment_id
 
 
 def list_experiments(path: str | Path = DB_PATH) -> list[dict[str, Any]]:
-    with connect(path) as db:
+    with database(path) as db:
         return [dict(row) for row in db.execute("SELECT * FROM experiments ORDER BY created_at DESC")]
 
 
 def get_results(experiment_id: str, path: str | Path = DB_PATH) -> list[dict[str, Any]]:
-    with connect(path) as db:
+    with database(path) as db:
         return [dict(row) for row in db.execute(
             "SELECT * FROM results WHERE experiment_id=? ORDER BY question_id,strategy", (experiment_id,))]
 
@@ -63,31 +77,31 @@ def save_result(row: dict[str, Any], path: str | Path = DB_PATH) -> None:
     columns = list(row)
     values = [json.dumps(row[key], ensure_ascii=False) if key in {"evidence_refs", "retrieved_refs"} and not isinstance(row[key], str) else row[key] for key in columns]
     placeholders = ",".join("?" for _ in columns)
-    with connect(path) as db:
+    with database(path) as db:
         db.execute(f"INSERT OR REPLACE INTO results ({','.join(columns)}) VALUES ({placeholders})", values)
 
 
 def get_result(experiment_id: str, question_id: str, strategy: str, path: str | Path = DB_PATH):
-    with connect(path) as db:
+    with database(path) as db:
         row = db.execute("SELECT * FROM results WHERE experiment_id=? AND question_id=? AND strategy=?",
                          (experiment_id, question_id, strategy)).fetchone()
         return dict(row) if row else None
 
 
 def cache_get(key: str, path: str | Path = DB_PATH):
-    with connect(path) as db:
+    with database(path) as db:
         row = db.execute("SELECT results_json FROM retrieval_cache WHERE cache_key=?", (key,)).fetchone()
         return json.loads(row[0]) if row else None
 
 
 def cache_put(key: str, question: str, results: list[dict[str, Any]], path: str | Path = DB_PATH):
-    with connect(path) as db:
+    with database(path) as db:
         db.execute("INSERT OR REPLACE INTO retrieval_cache(cache_key,question,results_json) VALUES(?,?,?)",
                    (key, question, json.dumps(results, ensure_ascii=False)))
 
 
 def clear_retrieval_cache(path: str | Path = DB_PATH):
-    with connect(path) as db:
+    with database(path) as db:
         db.execute("DELETE FROM retrieval_cache")
 
 
@@ -96,6 +110,14 @@ def update_human_scores(experiment_id: str, question_id: str, strategy: str, sco
     values = [scores.get(field) for field in fields]
     scored = [v for v in values[:4] if v is not None]
     quality = sum(scored) / len(scored) if scored else None
-    with connect(path) as db:
+    with database(path) as db:
         db.execute("UPDATE results SET correctness=?, completeness=?, visual_understanding=?, citation_accuracy=?, human_quality=?, human_notes=? WHERE experiment_id=? AND question_id=? AND strategy=?",
                    (*values[:4], quality, values[4], experiment_id, question_id, strategy))
+
+
+def update_auxiliary_scores(experiment_id: str, question_id: str, strategy: str, scores: dict[str, Any], path: str | Path = DB_PATH):
+    with database(path) as db:
+        db.execute("UPDATE results SET faithfulness=?,answer_relevance=?,context_precision=?,context_recall=? WHERE experiment_id=? AND question_id=? AND strategy=?",
+                   (scores.get("faithfulness"), scores.get("answer_relevance"),
+                    scores.get("context_precision"), scores.get("context_recall"),
+                    experiment_id, question_id, strategy))

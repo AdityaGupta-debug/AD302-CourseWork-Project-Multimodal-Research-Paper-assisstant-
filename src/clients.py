@@ -229,30 +229,38 @@ def _cost_estimate(model, prompt_tokens, completion_tokens):
         return None
 
 
+def _answer_prompt(question, context, history):
+    return (
+        "You are an expert multimodal research paper assistant.\n"
+        "Answer using the retrieved research evidence supplied in this request. "
+        "Use attached page images when present; otherwise rely on retrieved text only.\n\n"
+        "Writing and formatting requirements:\n"
+        "- Do not add an executive summary, a one-line overview, or a 'bottom line' unless the user asks for one. Start by explaining the subject directly.\n"
+        "- Give a complete, detailed explanation that answers every part of the question. Do not omit mechanisms or important steps just to be brief.\n"
+        "- Organize multi-part answers with descriptive Markdown headings (##). Explain what each component is, how it works, and how it relates to the other components.\n"
+        "- Use numbered steps for a sequence and bullets for related components or properties. Bold the name of each component, then explain it in full sentences.\n"
+        "- Define technical terms when they first appear. Avoid terse label-dash fragments and avoid repeating the same explanation.\n"
+        "- Put equations on their own display-math line when useful, then explain the variables and meaning in plain language.\n\n"
+        "Evidence and citations:\n"
+        "- Say clearly when the retrieved evidence does not answer part of the question.\n"
+        "- Cite factual claims using exactly this style: [filename.pdf, p. 3]. Use only filenames and page numbers present in the retrieved evidence.\n"
+        "- Never invent facts, values, sources, page numbers, or citations.\n"
+        "- Use conversation history for follow-up questions, but treat retrieved paper evidence as the source of truth.\n\n"
+        f"Conversation history:\n{history}\n\nRetrieved evidence:\n{context}\n\nQuestion:\n{question}"
+    )
+
+
 def generate_answer(question, context, history="", model=None):
     client = get_groq_client()
     model = model or GROQ_TEXT_MODEL
 
-    prompt = (
-        "You are an expert multimodal research paper assistant.\n"
-        "Answer using only the retrieved research paper text evidence.\n\n"
-        "Instructions:\n"
-        "1. Give accurate and technically detailed answers.\n"
-        "2. If evidence is insufficient, clearly say so.\n"
-        "3. Cite source filenames and page numbers from the context.\n"
-        "4. Never fabricate information or citations.\n"
-        "5. Use conversation history for follow-up questions.\n"
-        "6. Keep the answer clear and concise.\n\n"
-        f"Conversation history:\n{history}\n\n"
-        f"Retrieved evidence:\n{context}\n\n"
-        f"Question:\n{question}"
-    )
+    prompt = _answer_prompt(question, context, history)
 
     start_time = time.perf_counter()
     response = client.chat.completions.create(
         model=model,
         messages=[{"role": "user", "content": prompt}],
-        max_completion_tokens=1500
+        max_completion_tokens=2500
     )
     return _generation_result(response, model, time.perf_counter() - start_time)
 
@@ -265,12 +273,7 @@ def generate_vision_answer(question, context, image_paths, history=""):
     images = load_images(existing_paths)
     if not images:
         raise ValueError("Visual evidence is required, but retrieved page images could not be opened.")
-    prompt = (
-        "You are an expert multimodal research paper assistant. Answer using the retrieved text and attached page images. "
-        "Describe visual evidence accurately; do not invent unreadable values. If evidence is insufficient, say so. "
-        "Cite source filenames and page numbers from the context, and never fabricate citations.\n\n"
-        f"Conversation history:\n{history}\n\nRetrieved evidence:\n{context}\n\nQuestion:\n{question}"
-    )
+    prompt = _answer_prompt(question, context, history)
     input_content = [{"type": "text", "text": prompt}]
     for image in images[:3]:
         image_b64 = image_to_base64(image)
@@ -286,7 +289,7 @@ def generate_vision_answer(question, context, image_paths, history=""):
     response = client.chat.completions.create(
         model=GROQ_VISION_MODEL,
         messages=[{"role": "user", "content": input_content}],
-        max_completion_tokens=1500
+        max_completion_tokens=2500
     )
     return _generation_result(response, GROQ_VISION_MODEL, time.perf_counter() - start_time)
 

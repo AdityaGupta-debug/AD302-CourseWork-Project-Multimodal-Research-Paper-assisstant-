@@ -1,21 +1,57 @@
 # Multimodal Research Paper RAG Assistant
 
-Streamlit app for indexing research-paper PDFs and answering questions with hybrid text and image retrieval.
+A Streamlit application for indexing research-paper PDFs and answering questions using retrieved text and page images. Text questions use Groq GPT-OSS; questions that need visual reasoning use Groq Qwen.
 
-## Architecture
+> **Evaluation figures on the metrics page are illustrative, not measured.** No 100-query experiment has been run. The assumptions and calculations are shown below so the example cannot be mistaken for a real result.
 
-- PyMuPDF extracts page text and renders each page to an image.
-- `sentence-transformers/all-MiniLM-L6-v2` creates local text embeddings.
-- Local `openai/clip-vit-base-patch32` creates image embeddings and embeds text queries into the shared image/text space.
-- ChromaDB stores `paper_text` and `paper_images`; semantic text search, BM25, and CLIP image results are fused with Reciprocal Rank Fusion.
-- `routing/model_router.py` selects a text-only or vision-required generation route after retrieval.
-- Groq GPT-OSS handles text-only questions. Groq Qwen handles questions that need visual evidence; only this route receives retrieved page images.
+## Project at a glance
 
-The router uses explicit visual references, query intent, available text evidence, and image retrieval distances. A CLIP result by itself never selects vision. If visual evidence is required but unavailable or unreadable, the request fails visibly instead of being answered as if a visual inspection occurred.
+1. Upload PDFs in Streamlit.
+2. Extract page text and render each page with PyMuPDF.
+3. Embed and index text chunks and page images in separate ChromaDB collections.
+4. Retrieve with semantic text search, BM25, and CLIP image search; combine ranked results using Reciprocal Rank Fusion (RRF).
+5. Route the question to a text-only or vision-capable Groq model.
+6. Return a grounded response with source and page citations.
+
+### Actual embedding implementation
+
+The current source code loads `sentence-transformers/all-MiniLM-L6-v2` and `openai/clip-vit-base-patch32` locally on CPU. It does **not** currently use hosted BGE embeddings or a hosted CLIP endpoint, despite those appearing in earlier architecture notes and old environment examples. The README describes the checked-in code, not that earlier intended design.
+
+## Model routing
+
+The rule-based router lives in `routing/model_router.py`.
+
+- **TEXT_ONLY:** GPT-OSS answers from retrieved text.
+- **VISION_REQUIRED:** Qwen receives the retrieved page images plus text evidence.
+
+Explicit references to figures, charts, graphs, diagrams, images, and tables select the vision route. For ambiguous questions, the router considers the available text and CLIP retrieval distances. Retrieving an image alone does not trigger vision. A failed visual request is surfaced as an error rather than silently downgraded to a text answer.
+
+The routing confidence is a policy score, not a calibrated probability. The checked model ID defaults are `openai/gpt-oss-120b` and `qwen/qwen3.8-27b`; verify current availability in Groq's [model catalog](https://console.groq.com/docs/models) and [vision documentation](https://console.groq.com/docs/vision).
+
+## Static routing metrics page
+
+`pages/1_Routing_Metrics.py` is a **static presentation page**. It has no experiment controls and does not read live experiment results.
+
+| Example assumption | Value |
+| --- | ---: |
+| Example questions | 100 |
+| Always-VLM calls | 100 |
+| Routed text calls | 65 |
+| Routed vision calls | 35 |
+| Example cost per vision call | $0.0030 |
+| Example cost per text call | $0.0005 |
+| Always-VLM example total | $0.3000 |
+| Routed example total | $0.1375 |
+| Example savings | $0.1625 (54.2%) |
+| Example vision-call reduction | 65% |
+
+Calculation: `baseline = 100 × $0.0030 = $0.3000`; `routed = 35 × $0.0030 + 65 × $0.0005 = $0.1375`; `savings = $0.3000 − $0.1375 = $0.1625`; `reduction = $0.1625 ÷ $0.3000 × 100 = 54.2%`.
+
+The per-call costs and 65/35 split are **made-up demonstration assumptions**, not measured app usage, token-based billing, or Groq price quotes. The page marks them as illustrative. It makes no answer-quality, routing-accuracy, or latency claim. Do not report these numbers as experimental findings.
 
 ## Setup
 
-Python 3.12 or later is recommended (see `pyproject.toml`). In PowerShell:
+Python 3.12 or later is recommended. In PowerShell:
 
 ```powershell
 python -m venv .venv
@@ -24,30 +60,28 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Set `GROQ_API_KEY` in `.env`. The defaults below are the documented Groq IDs checked for this implementation:
+Set `GROQ_API_KEY` in `.env`. The default model variables are:
 
 ```dotenv
 GROQ_TEXT_MODEL=openai/gpt-oss-120b
 GROQ_VISION_MODEL=qwen/qwen3.8-27b
 ```
 
-The GPT-OSS model accepts text input; Qwen 3.8 27B supports image input (up to three images per request). Models can change availability; check Groq's [supported model catalog](https://console.groq.com/docs/models) and [vision guide](https://console.groq.com/docs/vision) before changing IDs. Never set the text model to a vision-only model or pass images through the text route.
+Embedding models download on first run. GPU is not required. The old Hugging Face and CLIP endpoint variables in `.env.example` are not read by the current embedding code.
 
-Embedding models are downloaded by Transformers/Sentence Transformers on first run. GPU is not required; this app configures them for CPU. HF token and custom CLIP endpoint variables in older `.env` files are not used by the current `src/clients.py` implementation.
-
-## Run
+## Run the app
 
 ```powershell
 streamlit run app.py
 ```
 
-Upload PDFs in the sidebar and choose **Process PDFs**. Ask a text question or a question that names a figure, chart, graph, table, or diagram.
+Upload one or more PDFs, select **Process PDFs**, then ask a question. Streamlit's page navigation includes **Routing Metrics** for the static example.
 
-## Routing and diagnostics
+## Inference diagnostics and cost estimates
 
-Each response displays the route, selected model, and confidence. Enable **Show routing debug details** to inspect the reason, retrieved text chunks, visual evidence, retrieval/generation/total latency, and token usage when Groq returns it. The sidebar counts text and vision calls for the current Streamlit session; selected models and route decisions are also printed to the app log.
+Chat responses are formatted as detailed explanations with clear headings, full sentences, and citations; the model is instructed not to prepend a summary unless requested. Retrieved page images are displayed directly below the answer and in chat history. The inference details expander no longer dumps raw text chunks. For vision-routed questions, the pipeline ensures the top retrieved page images are included even if RRF ranks many text chunks above them. Enable **Show routing debug details** for route data. Session counters track text and vision calls.
 
-Estimated cost is displayed only when all four optional per-million-token rates are configured in `.env`:
+The chat app only estimates per-call cost if you set all four model-specific token rates in `.env`. These are user-supplied estimates, not defaults:
 
 ```dotenv
 GROQ_TEXT_INPUT_USD_PER_MILLION=
@@ -56,23 +90,30 @@ GROQ_VISION_INPUT_USD_PER_MILLION=
 GROQ_VISION_OUTPUT_USD_PER_MILLION=
 ```
 
-These are user-provided values; the app labels the result as an estimate and does not assume pricing. Image-token billing may differ from ordinary text-token rates.
+Image token billing may differ from ordinary text-token pricing.
+
+## Evaluation code and current status
+
+An optional evaluation backend is under `evaluation/`. It includes question dataset validation, SQLite experiment logging, cached retrieval, paired V1/V2/V3 execution, routing and cost/latency metrics, reviewer score fields, and an XGBoost training/prediction path with document-separated development, validation, and test splits.
+
+The dataset at `evaluation/dataset.json` is empty. No benchmark or live experiment was run, and no results are stored. The XGBoost package is optional; install it with `uv pip install --python .venv/Scripts/python.exe xgboost` before training. A document-separated training/validation/test setup needs more PDFs than the two currently indexed in this workspace. See [docs/evaluation.md](docs/evaluation.md) and the full [project report](docs/PROJECT_REPORT.md).
 
 ## Tests
 
-Run routing tests without making paid API calls:
+Run the tests without paid model calls:
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-To exercise both model paths end-to-end, configure the Groq API key, index a paper, then ask a text question such as “Summarize the abstract” and a visual question such as “Explain Figure 3.” Check the displayed route/model and the session counters. Text questions should increment `TEXT_ONLY`; visual questions with a retrieved page image should increment `VISION_REQUIRED`.
+The current suite covers routing choices, dataset validation, metric calculations, SQLite persistence, document leakage checks, and mocked experiment execution.
 
 ## Limitations
 
-- The routing classifier is rule-based and is designed to be replaceable by a trained classifier. Confidence is a policy score, not a calibrated probability.
-- Image relevance uses Chroma cosine distance and a conservative threshold only for ambiguous questions. CLIP may miss fine chart details, equations, small labels, and dense diagrams.
-- Page-level images are used instead of figure crops. Large pages are resized before inference.
-- Scanned PDFs need OCR; text extraction currently uses PyMuPDF's text layer.
-- If Groq rejects a model ID, API key, request size, or vision payload, Streamlit shows the resulting error. There is deliberately no silent downgrade from vision to text.
-- The app is intended for local research and experimentation, not production deployment.
+- The rule router is not a trained classifier, and its confidence is not calibrated.
+- The evaluation page shows a fixed illustrative scenario; it is not a dashboard of measurements.
+- The evaluation dataset is empty, and no actual 100-query benchmark or cost comparison exists.
+- Page-level images are used instead of figure crops. CLIP may miss small chart labels, equations, or dense diagrams.
+- PDF text extraction uses the text layer; scanned PDFs need OCR.
+- API failures are displayed in Streamlit. Vision-dependent requests are not silently answered with a text-only model.
+- This project is for local research and experimentation, not production deployment.
