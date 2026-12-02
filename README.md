@@ -2,7 +2,7 @@
 
 Ask questions about research-paper PDFs and get evidence-grounded answers. The app indexes paper text and page images, retrieves relevant evidence, then chooses a text or vision model for each question.
 
-![Architecture overview: PDF indexing, hybrid retrieval, model routing, and grounded answers](docs/assets/architecture-overview.png)
+![Whiteboard-style AI system design: PDF indexing, hybrid retrieval, model routing, and grounded answers](docs/assets/architecture-overview.png)
 
 <p align="center"><em>The router model is a synthetic-data demonstration. The static cost figures are examples, not measured savings.</em></p>
 
