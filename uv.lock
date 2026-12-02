@@ -3174,7 +3174,7 @@ wheels = [
 [[package]]
 name = "research-paper-multimodal-rag"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "accelerate" },
     { name = "chromadb" },

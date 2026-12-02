@@ -24,9 +24,7 @@ dependencies = [
     "transformers>=5.22.2",
 ]
 
-[project.scripts]
-research-paper-multimodal-rag = "research_paper_multimodal_rag:main"
-
-[build-system]
-requires = ["uv_build>=0.13.7,<0.14.0"]
-build-backend = "uv_build"
+[tool.uv]
+# This repository is a Streamlit application, not an installable Python package.
+# Keep uv run/sync focused on the dependencies instead of trying to build src/<package>.
+package = false

@@ -170,7 +170,7 @@ The chat can show estimated per-request costs if you configure all four token ra
 From the repository root in PowerShell:
 
 ~~~powershell
-uv sync --no-install-project
+uv sync
 Copy-Item .env.example .env
 ~~~
 
