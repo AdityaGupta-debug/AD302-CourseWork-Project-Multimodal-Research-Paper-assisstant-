@@ -19,14 +19,14 @@ The current source code loads `sentence-transformers/all-MiniLM-L6-v2` and `open
 
 ## Model routing
 
-The rule-based router lives in `routing/model_router.py`.
+The rule-based fallback router lives in `routing/model_router.py`. When `evaluation/models/xgboost_router.json` exists, the chat pipeline first uses the trained XGBoost classifier. If the classifier is uncertain or unavailable, it falls back to the rules.
 
 - **TEXT_ONLY:** GPT-OSS answers from retrieved text.
 - **VISION_REQUIRED:** Qwen receives the retrieved page images plus text evidence.
 
 Explicit references to figures, charts, graphs, diagrams, images, and tables select the vision route. For ambiguous questions, the router considers the available text and CLIP retrieval distances. Retrieving an image alone does not trigger vision. A failed visual request is surfaced as an error rather than silently downgraded to a text answer.
 
-The routing confidence is a policy score, not a calibrated probability. The checked model ID defaults are `openai/gpt-oss-120b` and `qwen/qwen3.8-27b`; verify current availability in Groq's [model catalog](https://console.groq.com/docs/models) and [vision documentation](https://console.groq.com/docs/vision).
+The current starter model was trained on 160 **synthetic routing examples**. It scored 100% on 40 synthetic validation rows; this only confirms the training/inference path works and says nothing about accuracy on real paper questions. The routing confidence is not calibrated. Replace the synthetic examples with human-labeled paper questions before making performance claims. The checked model ID defaults are `openai/gpt-oss-120b` and `qwen/qwen3.8-27b`; verify current availability in Groq's [model catalog](https://console.groq.com/docs/models) and [vision documentation](https://console.groq.com/docs/vision).
 
 ## Static routing metrics page
 
@@ -96,7 +96,7 @@ Image token billing may differ from ordinary text-token pricing.
 
 An optional evaluation backend is under `evaluation/`. It includes question dataset validation, SQLite experiment logging, cached retrieval, paired V1/V2/V3 execution, routing and cost/latency metrics, reviewer score fields, and an XGBoost training/prediction path with document-separated development, validation, and test splits.
 
-The dataset at `evaluation/dataset.json` is empty. No benchmark or live experiment was run, and no results are stored. The XGBoost package is optional; install it with `uv pip install --python .venv/Scripts/python.exe xgboost` before training. A document-separated training/validation/test setup needs more PDFs than the two currently indexed in this workspace. See [docs/evaluation.md](docs/evaluation.md) and the full [project report](docs/PROJECT_REPORT.md).
+The chat app now loads a starter XGBoost model trained from `evaluation/synthetic_router_training.json` using `python -m evaluation.train_synthetic_router`. This is synthetic demonstration training, not a real-paper benchmark. The evaluation dataset at `evaluation/dataset.json` remains empty; no live inference experiment was run. A genuine evaluation model needs human-labeled questions and more documents for document-separated development, validation, and test splits. See [docs/evaluation.md](docs/evaluation.md) and the full [project report](docs/PROJECT_REPORT.md).
 
 ## Tests
 

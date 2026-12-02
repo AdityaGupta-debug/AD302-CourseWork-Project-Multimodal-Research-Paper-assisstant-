@@ -8,7 +8,7 @@ The illustration compares:
 - **V2: Rule-based** applies `routing/model_router.py` to choose GPT-OSS or Qwen.
 - **V3: ML-based** uses the trained XGBoost model. When prediction confidence is below the configured threshold, it falls back to V2.
 
-The shown route counts and per-call costs are fixed example assumptions, not measured data or Groq price quotes. No answer-quality or routing-accuracy claims are displayed. The project workspace includes indexed PDFs, but a valid research benchmark still requires human-checked questions, evidence references, expected routes, and split assignments.
+The shown route counts and per-call costs are fixed example assumptions, not measured data or Groq price quotes. No answer-quality or routing-accuracy claims are displayed. A starter XGBoost classifier is trained on marked synthetic routing examples, but a valid research benchmark still requires human-checked questions, evidence references, expected routes, and document-separated splits.
 
 ## Question dataset format
 
@@ -46,7 +46,9 @@ report = train_router(prepare_ml_rows(dataset), "evaluation/models")
 print(report)
 ```
 
-Install the optional training package into the uv environment with `uv pip install --python .venv/Scripts/python.exe xgboost` (and update the lock file with `uv lock` when network access is available). At least two development documents, a separate validation document, and a separate test document are required. This safeguards against document leakage but means the current two-paper workspace may need more labeled papers before training is possible.
+The current demonstration model was trained with `uv run --no-sync python -m evaluation.train_synthetic_router`. This creates 160 synthetic examples, trains on the development split, reports synthetic validation metrics, and saves the model to `evaluation/models/xgboost_router.json`. These metrics are only a pipeline smoke result; they are not real-paper performance.
+
+For real training, install XGBoost if needed with `uv pip install --python .venv/Scripts/python.exe xgboost`. Use at least two development documents, a separate validation document, and a separate test document. This safeguards against document leakage; the current two-paper workspace is not enough for all three real-data splits.
 
 ## Run experiments
 

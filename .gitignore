@@ -14,6 +14,5 @@ data/chroma_db/
 evaluation/experiments.sqlite3
 evaluation/experiments.sqlite3-shm
 evaluation/experiments.sqlite3-wal
-evaluation/models/
 __pycache__/
 *.pyc

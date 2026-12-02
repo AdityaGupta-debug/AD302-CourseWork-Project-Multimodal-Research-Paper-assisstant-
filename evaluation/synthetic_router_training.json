@@ -1,0 +1,4226 @@
+[
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-00",
+    "question": "Summarize the paper's abstract about attention mechanisms.",
+    "document_id": "synthetic_dev_a",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about attention mechanisms",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-01",
+    "question": "Explain the methodology used for neural translation.",
+    "document_id": "synthetic_dev_a",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about neural translation",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-02",
+    "question": "What does the paper say about image recognition in its conclusions?",
+    "document_id": "synthetic_dev_a",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about image recognition",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-03",
+    "question": "Compare the papers' written findings about retrieval methods.",
+    "document_id": "synthetic_dev_a",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-04",
+    "question": "What motivation does the introduction give for language models?",
+    "document_id": "synthetic_dev_a",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about language models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-05",
+    "question": "Describe the training procedure for training experiments from the text.",
+    "document_id": "synthetic_dev_a",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about training experiments",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-06",
+    "question": "Define the term encoder decoder models as used by the authors.",
+    "document_id": "synthetic_dev_a",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about encoder decoder models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-07",
+    "question": "What written evidence supports the claim about scientific document analysis?",
+    "document_id": "synthetic_dev_a",
+    "category": "text_visual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about scientific document analysis",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-08",
+    "question": "Summarize the paper's abstract about attention mechanisms.",
+    "document_id": "synthetic_dev_a",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      9
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about attention mechanisms",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-09",
+    "question": "Explain the methodology used for neural translation.",
+    "document_id": "synthetic_dev_a",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      10
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about neural translation",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-10",
+    "question": "What does the paper say about image recognition in its conclusions?",
+    "document_id": "synthetic_dev_a",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      11
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about image recognition",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-11",
+    "question": "Compare the papers' written findings about retrieval methods.",
+    "document_id": "synthetic_dev_a",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      12
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-12",
+    "question": "What motivation does the introduction give for language models?",
+    "document_id": "synthetic_dev_a",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about language models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-13",
+    "question": "Describe the training procedure for training experiments from the text.",
+    "document_id": "synthetic_dev_a",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about training experiments",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-14",
+    "question": "Define the term encoder decoder models as used by the authors.",
+    "document_id": "synthetic_dev_a",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about encoder decoder models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-15",
+    "question": "What written evidence supports the claim about scientific document analysis?",
+    "document_id": "synthetic_dev_a",
+    "category": "text_visual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about scientific document analysis",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-16",
+    "question": "Summarize the paper's abstract about attention mechanisms.",
+    "document_id": "synthetic_dev_a",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about attention mechanisms",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-17",
+    "question": "Explain the methodology used for neural translation.",
+    "document_id": "synthetic_dev_a",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about neural translation",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-18",
+    "question": "What does the paper say about image recognition in its conclusions?",
+    "document_id": "synthetic_dev_a",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about image recognition",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-TEXT_ONLY-19",
+    "question": "Compare the papers' written findings about retrieval methods.",
+    "document_id": "synthetic_dev_a",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-00",
+    "question": "Explain Figure 1, the diagram of attention mechanisms.",
+    "document_id": "synthetic_dev_a",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about attention mechanisms",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about attention mechanisms",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-1.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-01",
+    "question": "Interpret the graph showing neural translation.",
+    "document_id": "synthetic_dev_a",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about neural translation",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about neural translation",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-2.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-02",
+    "question": "What does the architecture diagram for image recognition show?",
+    "document_id": "synthetic_dev_a",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about image recognition",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about image recognition",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-3.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-03",
+    "question": "Read the plotted trend for retrieval methods.",
+    "document_id": "synthetic_dev_a",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-4.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-04",
+    "question": "Compare Figure 1 and Figure 2 about language models.",
+    "document_id": "synthetic_dev_a",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about language models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about language models",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-5.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-05",
+    "question": "Describe the visual layout of the training experiments figure.",
+    "document_id": "synthetic_dev_a",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about training experiments",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about training experiments",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-6.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-06",
+    "question": "Which curve is highest in the encoder decoder models chart?",
+    "document_id": "synthetic_dev_a",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about encoder decoder models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about encoder decoder models",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-7.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-07",
+    "question": "Explain how the diagram for scientific document analysis relates to the method.",
+    "document_id": "synthetic_dev_a",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about scientific document analysis",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about scientific document analysis",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-8.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-08",
+    "question": "Explain Figure 1, the diagram of attention mechanisms.",
+    "document_id": "synthetic_dev_a",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      9
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about attention mechanisms",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about attention mechanisms",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-9.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-09",
+    "question": "Interpret the graph showing neural translation.",
+    "document_id": "synthetic_dev_a",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      10
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about neural translation",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about neural translation",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-10.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-10",
+    "question": "What does the architecture diagram for image recognition show?",
+    "document_id": "synthetic_dev_a",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      11
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about image recognition",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about image recognition",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-11.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-11",
+    "question": "Read the plotted trend for retrieval methods.",
+    "document_id": "synthetic_dev_a",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      12
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-12.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-12",
+    "question": "Compare Figure 1 and Figure 2 about language models.",
+    "document_id": "synthetic_dev_a",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about language models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about language models",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-13.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-13",
+    "question": "Describe the visual layout of the training experiments figure.",
+    "document_id": "synthetic_dev_a",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about training experiments",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about training experiments",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-14.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-14",
+    "question": "Which curve is highest in the encoder decoder models chart?",
+    "document_id": "synthetic_dev_a",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about encoder decoder models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about encoder decoder models",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-15.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-15",
+    "question": "Explain how the diagram for scientific document analysis relates to the method.",
+    "document_id": "synthetic_dev_a",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about scientific document analysis",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about scientific document analysis",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-16.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-16",
+    "question": "Explain Figure 1, the diagram of attention mechanisms.",
+    "document_id": "synthetic_dev_a",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about attention mechanisms",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about attention mechanisms",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-17.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-17",
+    "question": "Interpret the graph showing neural translation.",
+    "document_id": "synthetic_dev_a",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about neural translation",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about neural translation",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-18.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-18",
+    "question": "What does the architecture diagram for image recognition show?",
+    "document_id": "synthetic_dev_a",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about image recognition",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about image recognition",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-19.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-0-VISION_REQUIRED-19",
+    "question": "Read the plotted trend for retrieval methods.",
+    "document_id": "synthetic_dev_a",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_a/page-20.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-00",
+    "question": "Summarize the paper's abstract about retrieval methods.",
+    "document_id": "synthetic_dev_b",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-01",
+    "question": "Explain the methodology used for language models.",
+    "document_id": "synthetic_dev_b",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about language models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-02",
+    "question": "What does the paper say about training experiments in its conclusions?",
+    "document_id": "synthetic_dev_b",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about training experiments",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-03",
+    "question": "Compare the papers' written findings about encoder decoder models.",
+    "document_id": "synthetic_dev_b",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about encoder decoder models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-04",
+    "question": "What motivation does the introduction give for scientific document analysis?",
+    "document_id": "synthetic_dev_b",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about scientific document analysis",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-05",
+    "question": "Describe the training procedure for attention mechanisms from the text.",
+    "document_id": "synthetic_dev_b",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about attention mechanisms",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-06",
+    "question": "Define the term neural translation as used by the authors.",
+    "document_id": "synthetic_dev_b",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about neural translation",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-07",
+    "question": "What written evidence supports the claim about image recognition?",
+    "document_id": "synthetic_dev_b",
+    "category": "text_visual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about image recognition",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-08",
+    "question": "Summarize the paper's abstract about retrieval methods.",
+    "document_id": "synthetic_dev_b",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      9
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-09",
+    "question": "Explain the methodology used for language models.",
+    "document_id": "synthetic_dev_b",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      10
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about language models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-10",
+    "question": "What does the paper say about training experiments in its conclusions?",
+    "document_id": "synthetic_dev_b",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      11
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about training experiments",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-11",
+    "question": "Compare the papers' written findings about encoder decoder models.",
+    "document_id": "synthetic_dev_b",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      12
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about encoder decoder models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-12",
+    "question": "What motivation does the introduction give for scientific document analysis?",
+    "document_id": "synthetic_dev_b",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about scientific document analysis",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-13",
+    "question": "Describe the training procedure for attention mechanisms from the text.",
+    "document_id": "synthetic_dev_b",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about attention mechanisms",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-14",
+    "question": "Define the term neural translation as used by the authors.",
+    "document_id": "synthetic_dev_b",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about neural translation",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-15",
+    "question": "What written evidence supports the claim about image recognition?",
+    "document_id": "synthetic_dev_b",
+    "category": "text_visual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about image recognition",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-16",
+    "question": "Summarize the paper's abstract about retrieval methods.",
+    "document_id": "synthetic_dev_b",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-17",
+    "question": "Explain the methodology used for language models.",
+    "document_id": "synthetic_dev_b",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about language models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-18",
+    "question": "What does the paper say about training experiments in its conclusions?",
+    "document_id": "synthetic_dev_b",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about training experiments",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-TEXT_ONLY-19",
+    "question": "Compare the papers' written findings about encoder decoder models.",
+    "document_id": "synthetic_dev_b",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about encoder decoder models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-00",
+    "question": "Explain Figure 1, the diagram of retrieval methods.",
+    "document_id": "synthetic_dev_b",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-1.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-01",
+    "question": "Interpret the graph showing language models.",
+    "document_id": "synthetic_dev_b",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about language models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about language models",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-2.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-02",
+    "question": "What does the architecture diagram for training experiments show?",
+    "document_id": "synthetic_dev_b",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about training experiments",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about training experiments",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-3.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-03",
+    "question": "Read the plotted trend for encoder decoder models.",
+    "document_id": "synthetic_dev_b",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about encoder decoder models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about encoder decoder models",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-4.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-04",
+    "question": "Compare Figure 1 and Figure 2 about scientific document analysis.",
+    "document_id": "synthetic_dev_b",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about scientific document analysis",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about scientific document analysis",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-5.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-05",
+    "question": "Describe the visual layout of the attention mechanisms figure.",
+    "document_id": "synthetic_dev_b",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about attention mechanisms",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about attention mechanisms",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-6.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-06",
+    "question": "Which curve is highest in the neural translation chart?",
+    "document_id": "synthetic_dev_b",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about neural translation",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about neural translation",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-7.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-07",
+    "question": "Explain how the diagram for image recognition relates to the method.",
+    "document_id": "synthetic_dev_b",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about image recognition",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about image recognition",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-8.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-08",
+    "question": "Explain Figure 1, the diagram of retrieval methods.",
+    "document_id": "synthetic_dev_b",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      9
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-9.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-09",
+    "question": "Interpret the graph showing language models.",
+    "document_id": "synthetic_dev_b",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      10
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about language models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about language models",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-10.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-10",
+    "question": "What does the architecture diagram for training experiments show?",
+    "document_id": "synthetic_dev_b",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      11
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about training experiments",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about training experiments",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-11.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-11",
+    "question": "Read the plotted trend for encoder decoder models.",
+    "document_id": "synthetic_dev_b",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      12
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about encoder decoder models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about encoder decoder models",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-12.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-12",
+    "question": "Compare Figure 1 and Figure 2 about scientific document analysis.",
+    "document_id": "synthetic_dev_b",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about scientific document analysis",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about scientific document analysis",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-13.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-13",
+    "question": "Describe the visual layout of the attention mechanisms figure.",
+    "document_id": "synthetic_dev_b",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about attention mechanisms",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about attention mechanisms",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-14.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-14",
+    "question": "Which curve is highest in the neural translation chart?",
+    "document_id": "synthetic_dev_b",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about neural translation",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about neural translation",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-15.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-15",
+    "question": "Explain how the diagram for image recognition relates to the method.",
+    "document_id": "synthetic_dev_b",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about image recognition",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about image recognition",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-16.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-16",
+    "question": "Explain Figure 1, the diagram of retrieval methods.",
+    "document_id": "synthetic_dev_b",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-17.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-17",
+    "question": "Interpret the graph showing language models.",
+    "document_id": "synthetic_dev_b",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about language models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about language models",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-18.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-18",
+    "question": "What does the architecture diagram for training experiments show?",
+    "document_id": "synthetic_dev_b",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about training experiments",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about training experiments",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-19.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-development-1-VISION_REQUIRED-19",
+    "question": "Read the plotted trend for encoder decoder models.",
+    "document_id": "synthetic_dev_b",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "development",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about encoder decoder models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about encoder decoder models",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_dev_b/page-20.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-00",
+    "question": "Summarize the paper's abstract about attention mechanisms.",
+    "document_id": "synthetic_validation",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about attention mechanisms",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-01",
+    "question": "Explain the methodology used for neural translation.",
+    "document_id": "synthetic_validation",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about neural translation",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-02",
+    "question": "What does the paper say about image recognition in its conclusions?",
+    "document_id": "synthetic_validation",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about image recognition",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-03",
+    "question": "Compare the papers' written findings about retrieval methods.",
+    "document_id": "synthetic_validation",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-04",
+    "question": "What motivation does the introduction give for language models?",
+    "document_id": "synthetic_validation",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about language models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-05",
+    "question": "Describe the training procedure for training experiments from the text.",
+    "document_id": "synthetic_validation",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about training experiments",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-06",
+    "question": "Define the term encoder decoder models as used by the authors.",
+    "document_id": "synthetic_validation",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about encoder decoder models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-07",
+    "question": "What written evidence supports the claim about scientific document analysis?",
+    "document_id": "synthetic_validation",
+    "category": "text_visual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about scientific document analysis",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-08",
+    "question": "Summarize the paper's abstract about attention mechanisms.",
+    "document_id": "synthetic_validation",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      9
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about attention mechanisms",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-09",
+    "question": "Explain the methodology used for neural translation.",
+    "document_id": "synthetic_validation",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      10
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about neural translation",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-10",
+    "question": "What does the paper say about image recognition in its conclusions?",
+    "document_id": "synthetic_validation",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      11
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about image recognition",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-11",
+    "question": "Compare the papers' written findings about retrieval methods.",
+    "document_id": "synthetic_validation",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      12
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-12",
+    "question": "What motivation does the introduction give for language models?",
+    "document_id": "synthetic_validation",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about language models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-13",
+    "question": "Describe the training procedure for training experiments from the text.",
+    "document_id": "synthetic_validation",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about training experiments",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-14",
+    "question": "Define the term encoder decoder models as used by the authors.",
+    "document_id": "synthetic_validation",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about encoder decoder models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-15",
+    "question": "What written evidence supports the claim about scientific document analysis?",
+    "document_id": "synthetic_validation",
+    "category": "text_visual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about scientific document analysis",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-16",
+    "question": "Summarize the paper's abstract about attention mechanisms.",
+    "document_id": "synthetic_validation",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about attention mechanisms",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-17",
+    "question": "Explain the methodology used for neural translation.",
+    "document_id": "synthetic_validation",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about neural translation",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-18",
+    "question": "What does the paper say about image recognition in its conclusions?",
+    "document_id": "synthetic_validation",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about image recognition",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-TEXT_ONLY-19",
+    "question": "Compare the papers' written findings about retrieval methods.",
+    "document_id": "synthetic_validation",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-00",
+    "question": "Explain Figure 1, the diagram of attention mechanisms.",
+    "document_id": "synthetic_validation",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about attention mechanisms",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about attention mechanisms",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-1.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-01",
+    "question": "Interpret the graph showing neural translation.",
+    "document_id": "synthetic_validation",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about neural translation",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about neural translation",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-2.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-02",
+    "question": "What does the architecture diagram for image recognition show?",
+    "document_id": "synthetic_validation",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about image recognition",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about image recognition",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-3.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-03",
+    "question": "Read the plotted trend for retrieval methods.",
+    "document_id": "synthetic_validation",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-4.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-04",
+    "question": "Compare Figure 1 and Figure 2 about language models.",
+    "document_id": "synthetic_validation",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about language models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about language models",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-5.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-05",
+    "question": "Describe the visual layout of the training experiments figure.",
+    "document_id": "synthetic_validation",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about training experiments",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about training experiments",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-6.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-06",
+    "question": "Which curve is highest in the encoder decoder models chart?",
+    "document_id": "synthetic_validation",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about encoder decoder models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about encoder decoder models",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-7.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-07",
+    "question": "Explain how the diagram for scientific document analysis relates to the method.",
+    "document_id": "synthetic_validation",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about scientific document analysis",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about scientific document analysis",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-8.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-08",
+    "question": "Explain Figure 1, the diagram of attention mechanisms.",
+    "document_id": "synthetic_validation",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      9
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about attention mechanisms",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about attention mechanisms",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-9.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-09",
+    "question": "Interpret the graph showing neural translation.",
+    "document_id": "synthetic_validation",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      10
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about neural translation",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about neural translation",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-10.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-10",
+    "question": "What does the architecture diagram for image recognition show?",
+    "document_id": "synthetic_validation",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      11
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about image recognition",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about image recognition",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-11.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-11",
+    "question": "Read the plotted trend for retrieval methods.",
+    "document_id": "synthetic_validation",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      12
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-12.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-12",
+    "question": "Compare Figure 1 and Figure 2 about language models.",
+    "document_id": "synthetic_validation",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about language models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about language models",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-13.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-13",
+    "question": "Describe the visual layout of the training experiments figure.",
+    "document_id": "synthetic_validation",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about training experiments",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about training experiments",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-14.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-14",
+    "question": "Which curve is highest in the encoder decoder models chart?",
+    "document_id": "synthetic_validation",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about encoder decoder models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about encoder decoder models",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-15.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-15",
+    "question": "Explain how the diagram for scientific document analysis relates to the method.",
+    "document_id": "synthetic_validation",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about scientific document analysis",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about scientific document analysis",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-16.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-16",
+    "question": "Explain Figure 1, the diagram of attention mechanisms.",
+    "document_id": "synthetic_validation",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about attention mechanisms",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about attention mechanisms",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-17.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-17",
+    "question": "Interpret the graph showing neural translation.",
+    "document_id": "synthetic_validation",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about neural translation",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about neural translation",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-18.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-18",
+    "question": "What does the architecture diagram for image recognition show?",
+    "document_id": "synthetic_validation",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about image recognition",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about image recognition",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-19.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-validation-0-VISION_REQUIRED-19",
+    "question": "Read the plotted trend for retrieval methods.",
+    "document_id": "synthetic_validation",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "validation",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_validation/page-20.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-00",
+    "question": "Summarize the paper's abstract about attention mechanisms.",
+    "document_id": "synthetic_test",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about attention mechanisms",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-01",
+    "question": "Explain the methodology used for neural translation.",
+    "document_id": "synthetic_test",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about neural translation",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-02",
+    "question": "What does the paper say about image recognition in its conclusions?",
+    "document_id": "synthetic_test",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about image recognition",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-03",
+    "question": "Compare the papers' written findings about retrieval methods.",
+    "document_id": "synthetic_test",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-04",
+    "question": "What motivation does the introduction give for language models?",
+    "document_id": "synthetic_test",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about language models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-05",
+    "question": "Describe the training procedure for training experiments from the text.",
+    "document_id": "synthetic_test",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about training experiments",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-06",
+    "question": "Define the term encoder decoder models as used by the authors.",
+    "document_id": "synthetic_test",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about encoder decoder models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-07",
+    "question": "What written evidence supports the claim about scientific document analysis?",
+    "document_id": "synthetic_test",
+    "category": "text_visual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about scientific document analysis",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-08",
+    "question": "Summarize the paper's abstract about attention mechanisms.",
+    "document_id": "synthetic_test",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      9
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about attention mechanisms",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-09",
+    "question": "Explain the methodology used for neural translation.",
+    "document_id": "synthetic_test",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      10
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about neural translation",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-10",
+    "question": "What does the paper say about image recognition in its conclusions?",
+    "document_id": "synthetic_test",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      11
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about image recognition",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-11",
+    "question": "Compare the papers' written findings about retrieval methods.",
+    "document_id": "synthetic_test",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      12
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-12",
+    "question": "What motivation does the introduction give for language models?",
+    "document_id": "synthetic_test",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about language models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-13",
+    "question": "Describe the training procedure for training experiments from the text.",
+    "document_id": "synthetic_test",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about training experiments",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-14",
+    "question": "Define the term encoder decoder models as used by the authors.",
+    "document_id": "synthetic_test",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about encoder decoder models",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-15",
+    "question": "What written evidence supports the claim about scientific document analysis?",
+    "document_id": "synthetic_test",
+    "category": "text_visual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about scientific document analysis",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-16",
+    "question": "Summarize the paper's abstract about attention mechanisms.",
+    "document_id": "synthetic_test",
+    "category": "abstract_introduction",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about attention mechanisms",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-17",
+    "question": "Explain the methodology used for neural translation.",
+    "document_id": "synthetic_test",
+    "category": "methodology",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about neural translation",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-18",
+    "question": "What does the paper say about image recognition in its conclusions?",
+    "document_id": "synthetic_test",
+    "category": "factual",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about image recognition",
+        "distance": 0.1
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Irrelevant synthetic page image",
+        "distance": 0.88,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/irrelevant.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-TEXT_ONLY-19",
+    "question": "Compare the papers' written findings about retrieval methods.",
+    "document_id": "synthetic_test",
+    "category": "multi_document",
+    "expected_route": "TEXT_ONLY",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text evidence about retrieval methods",
+        "distance": 0.1
+      }
+    ],
+    "image_results": []
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-00",
+    "question": "Explain Figure 1, the diagram of attention mechanisms.",
+    "document_id": "synthetic_test",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about attention mechanisms",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about attention mechanisms",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-1.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-01",
+    "question": "Interpret the graph showing neural translation.",
+    "document_id": "synthetic_test",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about neural translation",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about neural translation",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-2.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-02",
+    "question": "What does the architecture diagram for image recognition show?",
+    "document_id": "synthetic_test",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about image recognition",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about image recognition",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-3.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-03",
+    "question": "Read the plotted trend for retrieval methods.",
+    "document_id": "synthetic_test",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-4.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-04",
+    "question": "Compare Figure 1 and Figure 2 about language models.",
+    "document_id": "synthetic_test",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about language models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about language models",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-5.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-05",
+    "question": "Describe the visual layout of the training experiments figure.",
+    "document_id": "synthetic_test",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about training experiments",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about training experiments",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-6.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-06",
+    "question": "Which curve is highest in the encoder decoder models chart?",
+    "document_id": "synthetic_test",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about encoder decoder models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about encoder decoder models",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-7.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-07",
+    "question": "Explain how the diagram for scientific document analysis relates to the method.",
+    "document_id": "synthetic_test",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about scientific document analysis",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about scientific document analysis",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-8.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-08",
+    "question": "Explain Figure 1, the diagram of attention mechanisms.",
+    "document_id": "synthetic_test",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      9
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about attention mechanisms",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about attention mechanisms",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-9.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-09",
+    "question": "Interpret the graph showing neural translation.",
+    "document_id": "synthetic_test",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      10
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about neural translation",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about neural translation",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-10.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-10",
+    "question": "What does the architecture diagram for image recognition show?",
+    "document_id": "synthetic_test",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      11
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about image recognition",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about image recognition",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-11.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-11",
+    "question": "Read the plotted trend for retrieval methods.",
+    "document_id": "synthetic_test",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      12
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-12.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-12",
+    "question": "Compare Figure 1 and Figure 2 about language models.",
+    "document_id": "synthetic_test",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      1
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about language models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about language models",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-13.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-13",
+    "question": "Describe the visual layout of the training experiments figure.",
+    "document_id": "synthetic_test",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      2
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about training experiments",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about training experiments",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-14.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-14",
+    "question": "Which curve is highest in the encoder decoder models chart?",
+    "document_id": "synthetic_test",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      3
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about encoder decoder models",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about encoder decoder models",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-15.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-15",
+    "question": "Explain how the diagram for scientific document analysis relates to the method.",
+    "document_id": "synthetic_test",
+    "category": "text_visual",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      4
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about scientific document analysis",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about scientific document analysis",
+        "distance": 0.12,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-16.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-16",
+    "question": "Explain Figure 1, the diagram of attention mechanisms.",
+    "document_id": "synthetic_test",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      5
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about attention mechanisms",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about attention mechanisms",
+        "distance": 0.16,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-17.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-17",
+    "question": "Interpret the graph showing neural translation.",
+    "document_id": "synthetic_test",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      6
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about neural translation",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about neural translation",
+        "distance": 0.2,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-18.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-18",
+    "question": "What does the architecture diagram for image recognition show?",
+    "document_id": "synthetic_test",
+    "category": "figure_diagram",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      7
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about image recognition",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about image recognition",
+        "distance": 0.24,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-19.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "question_id": "syn-test-0-VISION_REQUIRED-19",
+    "question": "Read the plotted trend for retrieval methods.",
+    "document_id": "synthetic_test",
+    "category": "chart_graph",
+    "expected_route": "VISION_REQUIRED",
+    "relevant_page_numbers": [
+      8
+    ],
+    "evaluation_reference": "Synthetic routing label for software demonstration; not a grounded answer.",
+    "evidence_refs": [],
+    "split": "test",
+    "synthetic": true,
+    "text_results": [
+      {
+        "document": "Synthetic text about retrieval methods",
+        "distance": 0.18
+      }
+    ],
+    "image_results": [
+      {
+        "document": "Synthetic page image about retrieval methods",
+        "distance": 0.28,
+        "metadata": {
+          "image_path": "synthetic/synthetic_test/page-20.jpg"
+        }
+      }
+    ]
+  }
+]

@@ -2,12 +2,15 @@
 
 import os
 import time
+from pathlib import Path
 
 from config import (
     TOP_K_TEXT, TOP_K_IMAGE, TOP_K_FINAL, MAX_IMAGES_PER_QUESTION,
     MAX_CONTEXT_CHARS, GROQ_TEXT_MODEL, GROQ_VISION_MODEL,
+    ML_ROUTER_CONFIDENCE_THRESHOLD,
 )
-from routing.model_router import Route, route_query
+from routing.model_router import Route, RoutingDecision, route_query
+from evaluation.ml_router import predict_route
 from src.clients import generate_answer, generate_vision_answer
 from src.retriever import retrieve
 
@@ -22,10 +25,45 @@ def answer_question(question, history=""):
     retrieval_latency = time.perf_counter() - start
     text_results = [item for item in results if item.get("kind") == "text"]
     image_results = [item for item in results if item.get("kind") == "image"]
-    decision = route_query(
+    rule_decision = route_query(
         question, text_results, image_results,
         text_model=GROQ_TEXT_MODEL, vision_model=GROQ_VISION_MODEL,
     )
+    model_path = Path(__file__).resolve().parents[1] / "evaluation" / "models" / "xgboost_router.json"
+    decision = rule_decision
+    if model_path.exists():
+        try:
+            ml_route, probability = predict_route(
+                question, text_results, image_results, model_path,
+                threshold=ML_ROUTER_CONFIDENCE_THRESHOLD,
+            )
+            if ml_route is None:
+                decision = RoutingDecision(
+                    route=rule_decision.route,
+                    confidence=rule_decision.confidence,
+                    reason=(f"XGBoost confidence below {ML_ROUTER_CONFIDENCE_THRESHOLD:.2f}; "
+                            f"used rule fallback. {rule_decision.reason}"),
+                    selected_model=rule_decision.selected_model,
+                    image_context_required=rule_decision.image_context_required,
+                )
+            else:
+                route = Route(ml_route)
+                decision = RoutingDecision(
+                    route=route,
+                    confidence=max(probability, 1 - probability),
+                    reason=("XGBoost route prediction. This starter model was trained on synthetic "
+                            "routing examples; replace it with validated paper-question data."),
+                    selected_model=GROQ_VISION_MODEL if route == Route.VISION_REQUIRED else GROQ_TEXT_MODEL,
+                    image_context_required=(route == Route.VISION_REQUIRED),
+                )
+        except Exception as error:
+            decision = RoutingDecision(
+                route=rule_decision.route,
+                confidence=rule_decision.confidence,
+                reason=f"XGBoost router unavailable ({error}); used rule fallback. {rule_decision.reason}",
+                selected_model=rule_decision.selected_model,
+                image_context_required=rule_decision.image_context_required,
+            )
 
     if decision.route == Route.VISION_REQUIRED:
         # RRF can rank many text chunks above every image. Keep the shared

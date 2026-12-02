@@ -2,11 +2,11 @@
 
 ## 1. Executive summary
 
-This project is a local Streamlit application that indexes research-paper PDFs, retrieves relevant text and page images, and answers questions with a Groq-hosted language model. A rule-based router sends text-answerable questions to GPT-OSS and visual questions to Qwen VLM.
+This project is a local Streamlit application that indexes research-paper PDFs, retrieves relevant text and page images, and answers questions with a Groq-hosted language model. The chat pipeline uses the trained XGBoost starter router when its artifact is available and falls back to the rule router for low confidence or model-load errors.
 
 The Streamlit **Routing Metrics** page is a static illustration for a hypothetical 100-query workload. **It is not an experiment and its numbers are not measured.** The route split and per-call costs are example assumptions. There has been no live 100-query benchmark, no measured cost saving, and no answer-quality comparison.
 
-The repository also contains an optional evaluation backend for dataset validation, experiment logging, cached retrieval, paired model execution, human scoring, metrics, and XGBoost routing. Its dataset is currently empty. No benchmark questions, trained XGBoost artifact, or actual experimental result set is present.
+The repository also contains an optional evaluation backend for dataset validation, experiment logging, cached retrieval, paired model execution, human scoring, metrics, and XGBoost routing. A starter XGBoost artifact is trained on 160 synthetic examples. The actual evaluation dataset is empty, and no real-paper benchmark or live experimental result set is present.
 
 ## 2. What the application does
 
@@ -47,7 +47,7 @@ The embedding spaces are not mixed numerically. Their ranked outputs are fused. 
 
 Explicit visual references such as a named figure, chart, graph, diagram, image, or table select vision. For ambiguous requests, the router considers whether text evidence exists and how relevant the retrieved page images appear by their Chroma distances. An image retrieval result alone does not trigger the vision path. If visual evidence is required but unavailable, the request returns an error rather than silently treating text as visual analysis.
 
-The current confidence values are rule-policy scores; they are not calibrated probabilities. The production chat path uses Groq model IDs configured with `GROQ_TEXT_MODEL` and `GROQ_VISION_MODEL`. Defaults are `openai/gpt-oss-120b` and `qwen/qwen3.8-27b`.
+The XGBoost confidence values are not calibrated probabilities. The current artifact was trained on synthetic routing patterns solely to demonstrate the end-to-end ML path. Rule fallback confidence values are policy scores, not probabilities. The chat path uses Groq model IDs configured with `GROQ_TEXT_MODEL` and `GROQ_VISION_MODEL`. Defaults are `openai/gpt-oss-120b` and `qwen/qwen3.8-27b`.
 
 ### Streamlit interface
 
@@ -128,7 +128,7 @@ XGBoost is an optional dependency. Install it with:
 uv pip install --python .venv/Scripts/python.exe xgboost
 ```
 
-Training requires at least two development documents, a separate validation document, and a separate test document. The workspace currently has only two indexed PDFs, so it does not meet that split requirement. There is no trained model artifact checked in.
+The checked-in starter artifact was generated with `python -m evaluation.train_synthetic_router`. The script creates 160 synthetic routing examples across two development shards, one validation shard, and one held-out test shard. The model is saved at `evaluation/models/xgboost_router.json`, and a synthetic-only training report is saved next to it. It scored 100% on its 40 synthetic validation rows; this is a software-path smoke result, not a measure of real-paper quality. Training a real model requires human-labeled questions from at least two development documents plus separate validation and test documents. Only two PDFs are currently indexed, so the current workspace cannot yet meet that real-data split requirement.
 
 ## 5. Setup and operation
 
@@ -192,9 +192,9 @@ The latest local run passed **21 tests**. Coverage includes router choices, data
 - The static metrics are hypothetical. There is no measured 100-query result or demonstrated cost reduction yet.
 - The evaluation question dataset is empty; question quality and expected routes require human review.
 - Only two PDFs are currently indexed. More distinct documents are needed for document-separated XGBoost development, validation, and test splits.
-- XGBoost training has not been run, and no trained model is present.
+- The available XGBoost model was trained on synthetic examples; real-paper training and evaluation remain outstanding.
 - The static metrics use assumed average per-call costs rather than actual token pricing; actual costs vary with usage and provider rates.
-- The router is rule-based in the chat app. The XGBoost path exists only in the optional evaluation backend after a model has been trained.
+- The chat uses an XGBoost artifact trained on synthetic examples, with rule fallback. This demonstrates routing, but does not establish real-paper performance.
 - Local CLIP uses page-level embeddings, not figure crops; small labels, equations, and dense diagrams can be missed.
 - Text extraction relies on the PDF text layer and does not provide OCR for scanned pages.
 - Current embedding code differs from the earlier proposed BGE/hosted-CLIP architecture; switching to those services would be separate implementation work.

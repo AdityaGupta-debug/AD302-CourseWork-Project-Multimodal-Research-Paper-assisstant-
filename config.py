@@ -8,6 +8,7 @@ load_dotenv()
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_TEXT_MODEL = os.getenv("GROQ_TEXT_MODEL", "openai/gpt-oss-120b")
 GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
+ML_ROUTER_CONFIDENCE_THRESHOLD = float(os.getenv("ML_ROUTER_CONFIDENCE_THRESHOLD", "0.65"))
 
 # Retrieval configuration
 TOP_K_TEXT = int(os.getenv("TOP_K_TEXT", "5"))

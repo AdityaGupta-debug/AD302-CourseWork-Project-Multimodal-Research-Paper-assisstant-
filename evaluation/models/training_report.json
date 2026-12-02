@@ -1,0 +1,67 @@
+{
+  "validation_count": 40,
+  "threshold": 0.65,
+  "validation_fallback_count": 0,
+  "accuracy": 1.0,
+  "classification_report": {
+    "0": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "1": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 40.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 40.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      20,
+      0
+    ],
+    [
+      0,
+      20
+    ]
+  ],
+  "feature_importance": {
+    "query_chars": 0.0,
+    "query_words": 0.0,
+    "has_figure_term": 0.0,
+    "has_chart_term": 0.0,
+    "has_diagram_term": 0.0,
+    "has_table_term": 0.0,
+    "has_visual_verb": 0.0,
+    "has_compare_term": 0.0,
+    "text_result_count": 0.0,
+    "image_result_count": 0.0,
+    "best_text_similarity": 0.5177227854728699,
+    "best_image_similarity": 0.4822772443294525,
+    "has_text_evidence": 0.0,
+    "has_image_path": 0.0
+  },
+  "development_documents": [
+    "synthetic_dev_a",
+    "synthetic_dev_b"
+  ],
+  "validation_documents": [
+    "synthetic_validation"
+  ],
+  "dataset_notice": "Synthetic policy-demonstration data only. Validation metrics are not real-paper performance. The held-out synthetic test split was not used during training or threshold selection."
+}

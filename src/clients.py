@@ -18,6 +18,11 @@ load_dotenv()
 
 groq_client = None
 
+# Vision requests include image tokens in addition to their text prompt. Keep
+# retrieved text and prior turns compact so requests stay under Groq's ITPM cap.
+MAX_VISION_CONTEXT_CHARS = 4000
+MAX_VISION_HISTORY_CHARS = 1000
+
 
 # --------------------------------------------------
 # GROQ VLM CLIENT
@@ -250,6 +255,16 @@ def _answer_prompt(question, context, history):
     )
 
 
+def _limit_prompt_text(text, limit, *, keep_end=False):
+    """Bound optional prompt text while preserving the most useful portion."""
+    text = text or ""
+    if len(text) <= limit:
+        return text
+    if keep_end:
+        return "[Earlier conversation omitted]\n" + text[-limit:]
+    return text[:limit] + "\n[Additional retrieved evidence omitted to fit the vision model limit.]"
+
+
 def generate_answer(question, context, history="", model=None):
     client = get_groq_client()
     model = model or GROQ_TEXT_MODEL
@@ -273,9 +288,15 @@ def generate_vision_answer(question, context, image_paths, history=""):
     images = load_images(existing_paths)
     if not images:
         raise ValueError("Visual evidence is required, but retrieved page images could not be opened.")
-    prompt = _answer_prompt(question, context, history)
+    # Keep the top-ranked evidence and latest turns. Images also consume input
+    # tokens, so sending the full text-RAG context can exceed Groq's ITPM limit.
+    vision_context = _limit_prompt_text(context, MAX_VISION_CONTEXT_CHARS)
+    vision_history = _limit_prompt_text(
+        history, MAX_VISION_HISTORY_CHARS, keep_end=True
+    )
+    prompt = _answer_prompt(question, vision_context, vision_history)
     input_content = [{"type": "text", "text": prompt}]
-    for image in images[:3]:
+    for image in images[:2]:
         image_b64 = image_to_base64(image)
 
         input_content.append({
