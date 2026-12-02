@@ -4,9 +4,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Gemini configuration
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+# Groq model configuration. IDs are configurable and have documented defaults.
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_TEXT_MODEL = os.getenv("GROQ_TEXT_MODEL", "openai/gpt-oss-120b")
+GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
 
 # Retrieval configuration
 TOP_K_TEXT = int(os.getenv("TOP_K_TEXT", "5"))
@@ -14,7 +15,7 @@ TOP_K_IMAGE = int(os.getenv("TOP_K_IMAGE", "3"))
 TOP_K_FINAL = int(os.getenv("TOP_K_FINAL", "4"))
 
 # Chunking configuration
-CHUNK_SIZE = int(os.getenv("CH  UNK_SIZE", "600"))
+CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "600"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "100"))
 
 # Image configuration

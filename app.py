@@ -35,8 +35,8 @@ st.set_page_config(
 st.title("Multimodal Research Paper RAG Assistant")
 
 st.caption(
-    "Local MiniLM text embeddings + CLIP image embeddings + "
-    "Gemini 3.8 Flash visual reasoning."
+    "Text retrieval + CLIP image retrieval, with GPT-OSS for text questions "
+    "and Qwen vision reasoning when visual evidence is needed."
 )
 
 
@@ -49,6 +49,9 @@ if "messages" not in st.session_state:
 
 if "indexed_files" not in st.session_state:
     st.session_state.indexed_files = []
+
+if "routing_stats" not in st.session_state:
+    st.session_state.routing_stats = {"TEXT_ONLY": 0, "VISION_REQUIRED": 0}
 
 
 # --------------------------------------------------
@@ -141,6 +144,13 @@ def index_pdf(pdf_path):
 # --------------------------------------------------
 
 with st.sidebar:
+    debug_routing = st.checkbox("Show routing debug details", value=False)
+    st.caption(
+        "This session: "
+        f"{st.session_state.routing_stats['TEXT_ONLY']} text calls · "
+        f"{st.session_state.routing_stats['VISION_REQUIRED']} vision calls"
+    )
+    st.divider()
     st.header("Index research papers")
 
     uploaded_files = st.file_uploader(
@@ -232,6 +242,13 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
         if message["role"] == "assistant" and message.get("sources"):
+            details = message.get("diagnostics", {})
+            route = details.get("route", {})
+            if route:
+                st.caption(
+                    f"Route: {route.get('route')} · Model: {route.get('selected_model')} · "
+                    f"Confidence: {route.get('confidence', 0):.0%}"
+                )
             with st.expander("View retrieved sources"):
                 for source in message["sources"]:
                     metadata = source["metadata"]
@@ -274,12 +291,70 @@ if question:
             with st.spinner(
                 "Retrieving text and images, then generating an answer..."
             ):
-                answer, sources = answer_question(
+                answer, sources, diagnostics = answer_question(
                     question,
                     history
                 )
 
             st.markdown(answer)
+
+            route = diagnostics.get("route", {})
+            if route:
+                st.caption(
+                    f"Route: {route.get('route')} · Model: {route.get('selected_model')} · "
+                    f"Confidence: {route.get('confidence', 0):.0%}"
+                )
+                st.session_state.routing_stats[route["route"]] += 1
+                print(
+                    f"Selected route={route['route']} model={route['selected_model']} "
+                    f"confidence={route['confidence']:.2f} reason={route['reason']}"
+                )
+                with st.expander("Inference details"):
+                    st.write(f"**Reason:** {route.get('reason')}")
+                    st.write(
+                        f"Retrieved text chunks: {diagnostics.get('text_result_count', 0)} · "
+                        f"retrieved image pages: {diagnostics.get('image_result_count', 0)}"
+                    )
+                    st.write(
+                        f"Latency: retrieval {diagnostics.get('retrieval_latency_seconds', 0):.2f}s · "
+                        f"generation {diagnostics.get('generation_latency_seconds', 0):.2f}s · "
+                        f"total {diagnostics.get('total_latency_seconds', 0):.2f}s"
+                    )
+                    if diagnostics.get("prompt_tokens") is not None:
+                        st.write(
+                            f"Tokens: {diagnostics['prompt_tokens']} input · "
+                            f"{diagnostics['completion_tokens']} output"
+                        )
+                    cost = diagnostics.get("estimated_cost_usd")
+                    if cost is not None:
+                        st.write(f"Estimated cost: ${cost:.6f} (configured estimate)")
+                    st.write("**Retrieved text chunks**")
+                    text_sources = [item for item in sources if item.get("kind") == "text"]
+                    if text_sources:
+                        for item in text_sources:
+                            st.write(item.get("document", ""))
+                    else:
+                        st.caption("No text chunks retrieved.")
+                    st.write("**Retrieved visual evidence**")
+                    image_sources = [item for item in sources if item.get("kind") == "image"]
+                    if image_sources:
+                        for item in image_sources:
+                            metadata = item.get("metadata", {})
+                            path = metadata.get("image_path")
+                            st.caption(f"{metadata.get('source', 'Unknown')} · page {metadata.get('page', '?')}")
+                            if path and os.path.isfile(path):
+                                st.image(path, use_container_width=True)
+                            elif path:
+                                st.caption("Retrieved page image is unavailable on disk.")
+                    else:
+                        st.caption("No image pages retrieved.")
+                    if debug_routing:
+                        st.json({
+                            "route": route,
+                            "retrieval_latency_seconds": diagnostics.get("retrieval_latency_seconds"),
+                            "text_result_count": diagnostics.get("text_result_count"),
+                            "image_result_count": diagnostics.get("image_result_count"),
+                        })
 
             if sources:
                 with st.expander("View retrieved sources"):
@@ -295,7 +370,8 @@ if question:
             st.session_state.messages.append({
                 "role": "assistant",
                 "content": answer,
-                "sources": sources
+                "sources": sources,
+                "diagnostics": diagnostics
             })
 
         except Exception as error:

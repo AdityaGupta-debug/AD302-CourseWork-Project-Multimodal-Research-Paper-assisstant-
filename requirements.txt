@@ -2,10 +2,12 @@ streamlit
 pymupdf
 pillow
 numpy
+torch
+sentence-transformers
 requests
 python-dotenv
 chromadb
 rank-bm25
 huggingface_hub
 transformers
-pillow
+groq

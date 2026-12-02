@@ -1,122 +1,78 @@
+"""Retrieval, model routing, and grounded answer generation."""
 
 import time
 
-from src.clients import generate_answer
-from src.retriever import retrieve
-
 from config import (
-    TOP_K_TEXT,
-    TOP_K_IMAGE,
-    TOP_K_FINAL,
-    MAX_IMAGES_PER_QUESTION,
-    MAX_CONTEXT_CHARS
+    TOP_K_TEXT, TOP_K_IMAGE, TOP_K_FINAL, MAX_IMAGES_PER_QUESTION,
+    MAX_CONTEXT_CHARS, GROQ_TEXT_MODEL, GROQ_VISION_MODEL,
 )
+from routing.model_router import Route, route_query
+from src.clients import generate_answer, generate_vision_answer
+from src.retriever import retrieve
 
 
 def answer_question(question, history=""):
     question_clean = question.strip().lower()
+    if question_clean in {"hi", "hello", "hey", "good morning", "good afternoon", "good evening", "how are you?"}:
+        return "Hello! I am your Multimodal Research Paper Assistant. Ask me anything about your uploaded research papers.", [], {"greeting": True}
 
-    greetings = {
-        "hi",
-        "hello",
-        "hey",
-        "good morning",
-        "good afternoon",
-        "good evening",
-        "how are you?"
-    }
-
-    if question_clean in greetings:
-        return (
-            "Hello! I am your Multimodal Research Paper Assistant. "
-            "Ask me anything about your uploaded research papers.",
-            []
-        )
-
-    # STEP 1: RETRIEVAL
-    retrieval_start = time.perf_counter()
-
-    results = retrieve(
-        question,
-        TOP_K_TEXT,
-        TOP_K_IMAGE
+    start = time.perf_counter()
+    results = retrieve(question, TOP_K_TEXT, TOP_K_IMAGE)
+    retrieval_latency = time.perf_counter() - start
+    selected = results[:TOP_K_FINAL]
+    text_results = [item for item in results if item.get("kind") == "text"]
+    image_results = [item for item in results if item.get("kind") == "image"]
+    decision = route_query(
+        question, text_results, image_results,
+        text_model=GROQ_TEXT_MODEL, vision_model=GROQ_VISION_MODEL,
     )
 
-    retrieval_time = time.perf_counter() - retrieval_start
-
-    print(f"\nRetrieval time: {retrieval_time:.2f}s")
-
-    if not results:
-        return (
-            "I couldn't find relevant information. "
-            "Upload and index a research paper first.",
-            []
-        )
-
-    # STEP 2: SELECT RESULTS
-    selected = results[:TOP_K_FINAL]
-
-    context_parts = []
-    image_paths = []
-    seen_documents = set()
-
+    context_parts, image_paths = [], []
+    seen = set()
     for item in selected:
-        metadata = item["metadata"]
-
+        metadata = item.get("metadata", {})
         source = metadata.get("source", "Unknown source")
         page = metadata.get("page", "?")
-        kind = item["kind"]
-        document = item["document"]
-
+        kind = item.get("kind")
+        document = item.get("document", "")
         unique_key = (source, page, kind, document)
-
-        if unique_key in seen_documents:
+        if unique_key in seen:
             continue
-
-        seen_documents.add(unique_key)
-
+        seen.add(unique_key)
         if kind == "text":
-            context_parts.append(
-                f"[Source: {source}, page: {page}]\n{document}"
-            )
-
+            context_parts.append(f"[Source: {source}, page: {page}]\n{document}")
         elif kind == "image":
-            context_parts.append(
-                f"[Visual source: {source}, page: {page}]\n"
-                f"The original page image is attached for visual analysis."
-            )
+            context_parts.append(f"[Visual source: {source}, page: {page}] Original page image attached for visual analysis.")
+            path = metadata.get("image_path")
+            if path and path not in image_paths:
+                image_paths.append(path)
 
-            image_path = metadata.get("image_path")
+    context = "\n\n".join(context_parts)[:MAX_CONTEXT_CHARS]
+    if not results:
+        return "I couldn't find relevant information. Upload and index a research paper first.", [], {
+            "route": decision.to_dict(), "retrieval_latency_seconds": retrieval_latency,
+            "generation_latency_seconds": 0.0, "total_latency_seconds": time.perf_counter() - start,
+            "prompt_tokens": None, "completion_tokens": None,
+            "estimated_cost_usd": None, "text_result_count": 0, "image_result_count": 0,
+        }
 
-            if image_path and image_path not in image_paths:
-                image_paths.append(image_path)
-
-    # STEP 3: BUILD CONTEXT
-    context = "\n\n".join(context_parts)
-    context = context[:MAX_CONTEXT_CHARS]
-
-    image_paths = image_paths[:MAX_IMAGES_PER_QUESTION]
-
-    print(f"Context characters: {len(context)}")
-    print(f"Images sent to Gemini: {len(image_paths)}")
-
-    # STEP 4: GENERATE ANSWER
     generation_start = time.perf_counter()
+    if decision.route == Route.VISION_REQUIRED:
+        generation = generate_vision_answer(
+            question, context, image_paths[:MAX_IMAGES_PER_QUESTION], history
+        )
+    else:
+        generation = generate_answer(question, context, history, model=decision.selected_model)
 
-    answer = generate_answer(
-        question,
-        context,
-        image_paths,
-        history
-    )
-
-    generation_time = time.perf_counter() - generation_start
-
-    print(f"Gemini generation time: {generation_time:.2f}s")
-
-    print(
-        f"Total pipeline time: "
-        f"{retrieval_time + generation_time:.2f}s\n"
-    )
-
-    return answer, selected
+    diagnostics = {
+        "route": decision.to_dict(),
+        "retrieval_latency_seconds": retrieval_latency,
+        "generation_latency_seconds": time.perf_counter() - generation_start,
+        "total_latency_seconds": time.perf_counter() - start,
+        "prompt_tokens": generation.prompt_tokens,
+        "completion_tokens": generation.completion_tokens,
+        "estimated_cost_usd": generation.estimated_cost_usd,
+        "text_result_count": len(text_results),
+        "image_result_count": len(image_results),
+    }
+    return generation.answer, selected, diagnostics

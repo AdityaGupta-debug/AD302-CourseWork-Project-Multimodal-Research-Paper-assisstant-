@@ -1,70 +1,78 @@
-# Multimodal Research Paper RAG Assistant (Cloud Model Inference)
+# Multimodal Research Paper RAG Assistant
+
+Streamlit app for indexing research-paper PDFs and answering questions with hybrid text and image retrieval.
 
 ## Architecture
 
-- PDF extraction and page rendering: PyMuPDF (runs in the Streamlit app environment)
-- Visual descriptions and final answer generation: Qwen2.5-VL hosted inference
-- Text embeddings: BAAI/bge-small-en-v1.5 hosted inference
-- Native image and image-compatible text embeddings: CLIP ViT-B/32 hosted on a custom Hugging Face Inference Endpoint
-- Vector database: ChromaDB with separate `paper_text` and `paper_images` collections
-- Retrieval fusion: Reciprocal Rank Fusion (RRF)
-- UI: Streamlit
+- PyMuPDF extracts page text and renders each page to an image.
+- `sentence-transformers/all-MiniLM-L6-v2` creates local text embeddings.
+- Local `openai/clip-vit-base-patch32` creates image embeddings and embeds text queries into the shared image/text space.
+- ChromaDB stores `paper_text` and `paper_images`; semantic text search, BM25, and CLIP image results are fused with Reciprocal Rank Fusion.
+- `routing/model_router.py` selects a text-only or vision-required generation route after retrieval.
+- Groq GPT-OSS handles text-only questions. Groq Qwen handles questions that need visual evidence; only this route receives retrieved page images.
 
-## Important distinction
+The router uses explicit visual references, query intent, available text evidence, and image retrieval distances. A CLIP result by itself never selects vision. If visual evidence is required but unavailable or unreadable, the request fails visibly instead of being answered as if a visual inspection occurred.
 
-This project creates **native CLIP image embeddings** for original PDF page images. It also embeds
-the user's question with CLIP's text encoder and searches the image collection in CLIP's shared
-image-text space. Separately, BGE embeds extracted PDF text, VLM descriptions, and the user's
-question for text retrieval. BGE and CLIP vectors are never compared directly; their ranked
-results are combined with RRF.
+## Setup
 
-## 1. Setup
-
-```bash
-python -m venv venv
-```
-
-Windows PowerShell:
+Python 3.12 or later is recommended (see `pyproject.toml`). In PowerShell:
 
 ```powershell
-venv\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-copy .env.example .env
+Copy-Item .env.example .env
 ```
 
-Add your Hugging Face token and deployed CLIP endpoint details to `.env`.
+Set `GROQ_API_KEY` in `.env`. The defaults below are the documented Groq IDs checked for this implementation:
 
-## 2. Deploy CLIP endpoint
+```dotenv
+GROQ_TEXT_MODEL=openai/gpt-oss-120b
+GROQ_VISION_MODEL=qwen/qwen3.8-27b
+```
 
-Follow `clip_endpoint/README.md`. This is required because the main app calls the hosted CLIP API.
-The endpoint is a custom FastAPI container serving CLIP image and text embeddings.
+The GPT-OSS model accepts text input; Qwen 3.8 27B supports image input (up to three images per request). Models can change availability; check Groq's [supported model catalog](https://console.groq.com/docs/models) and [vision guide](https://console.groq.com/docs/vision) before changing IDs. Never set the text model to a vision-only model or pass images through the text route.
 
-## 3. Run the app
+Embedding models are downloaded by Transformers/Sentence Transformers on first run. GPU is not required; this app configures them for CPU. HF token and custom CLIP endpoint variables in older `.env` files are not used by the current `src/clients.py` implementation.
 
-```bash
+## Run
+
+```powershell
 streamlit run app.py
 ```
 
-Upload PDFs, click **Process PDFs**, and ask questions.
+Upload PDFs in the sidebar and choose **Process PDFs**. Ask a text question or a question that names a figure, chart, graph, table, or diagram.
 
-## 4. What runs where?
+## Routing and diagnostics
 
-- Cloud: Qwen2.5-VL, BGE embedding inference, CLIP embedding inference.
-- App environment: Streamlit, PDF parsing/page rendering, and ChromaDB storage.
+Each response displays the route, selected model, and confidence. Enable **Show routing debug details** to inspect the reason, retrieved text chunks, visual evidence, retrieval/generation/total latency, and token usage when Groq returns it. The sidebar counts text and vision calls for the current Streamlit session; selected models and route decisions are also printed to the app log.
 
-If you also want the UI and vector database hosted, deploy the Streamlit app to a hosting service
-and use persistent storage or a managed vector database. This project keeps those pieces simple
-for local development.
+Estimated cost is displayed only when all four optional per-million-token rates are configured in `.env`:
+
+```dotenv
+GROQ_TEXT_INPUT_USD_PER_MILLION=
+GROQ_TEXT_OUTPUT_USD_PER_MILLION=
+GROQ_VISION_INPUT_USD_PER_MILLION=
+GROQ_VISION_OUTPUT_USD_PER_MILLION=
+```
+
+These are user-provided values; the app labels the result as an estimate and does not assume pricing. Image-token billing may differ from ordinary text-token rates.
+
+## Tests
+
+Run routing tests without making paid API calls:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+To exercise both model paths end-to-end, configure the Groq API key, index a paper, then ask a text question such as “Summarize the abstract” and a visual question such as “Explain Figure 3.” Check the displayed route/model and the session counters. Text questions should increment `TEXT_ONLY`; visual questions with a retrieved page image should increment `VISION_REQUIRED`.
 
 ## Limitations
 
-- The CLIP endpoint must be deployed and configured before indexing/querying.
-- CLIP ViT-B/32 is a general image-text model; it may miss fine-grained chart values, equations,
-  small labels, and dense scientific diagrams. Qwen2.5-VL's visual analysis is used alongside it.
-- PDF text extraction is not OCR. Scanned PDFs may need OCR.
-- Page-level image embeddings are used, not figure-cropped embeddings.
-- BM25 is applied to the vector-retrieved text candidate pool in this simple implementation.
-- This is a learning/portfolio project, not production infrastructure.
-- Hugging Face provider/model availability can change; verify that your selected provider serves
-  Qwen2.5-VL and BGE. The custom CLIP endpoint is separately deployed and billed.
-- No API credentials are included. Never commit your `.env` file.
+- The routing classifier is rule-based and is designed to be replaceable by a trained classifier. Confidence is a policy score, not a calibrated probability.
+- Image relevance uses Chroma cosine distance and a conservative threshold only for ambiguous questions. CLIP may miss fine chart details, equations, small labels, and dense diagrams.
+- Page-level images are used instead of figure crops. Large pages are resized before inference.
+- Scanned PDFs need OCR; text extraction currently uses PyMuPDF's text layer.
+- If Groq rejects a model ID, API key, request size, or vision payload, Streamlit shows the resulting error. There is deliberately no silent downgrade from vision to text.
+- The app is intended for local research and experimentation, not production deployment.

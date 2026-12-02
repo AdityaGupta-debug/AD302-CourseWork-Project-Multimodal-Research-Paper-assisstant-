@@ -99,17 +99,19 @@ def convert_chroma_results(results, kind):
     documents = results["documents"][0]
     metadatas = results["metadatas"][0]
 
-    for record_id, document, metadata in zip(
-        ids,
-        documents,
-        metadatas
-    ):
-        converted.append({
+    distances = results.get("distances", [[]])[0]
+    for index, (record_id, document, metadata) in enumerate(zip(
+        ids, documents, metadatas
+    )):
+        item = {
             "id": record_id,
             "document": document or "",
             "metadata": metadata or {},
             "kind": kind
-        })
+        }
+        if index < len(distances):
+            item["distance"] = distances[index]
+        converted.append(item)
 
     return converted
 
@@ -129,7 +131,7 @@ def text_search(query, top_k):
     results = collection.query(
         query_embeddings=[query_embedding],
         n_results=min(top_k, collection.count()),
-        include=["documents", "metadatas"]
+        include=["documents", "metadatas", "distances"]
     )
 
     return convert_chroma_results(results, "text")
@@ -150,7 +152,7 @@ def image_search(query, top_k):
     results = collection.query(
         query_embeddings=[query_embedding],
         n_results=min(top_k, collection.count()),
-        include=["documents", "metadatas"]
+        include=["documents", "metadatas", "distances"]
     )
 
     return convert_chroma_results(results, "image")
